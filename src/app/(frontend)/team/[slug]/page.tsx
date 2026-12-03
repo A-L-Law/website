@@ -8,7 +8,6 @@ import { MediumImpactHero } from '@/heros/MediumImpact'
 import { getCachedPageBanners } from '@/utilities/getPageBanners'
 import type { Media } from '@/payload-types'
 import RichText from '@/components/RichText'
-import { SkillBars, SkillItem } from './SkillBars.client'
 import { TeamContactForm } from './TeamContactForm.client'
 import { JsonLdScript, buildGraphSchema, getAttorneySchema } from '@/utilities/schemaGenerator'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -21,6 +20,25 @@ type Args = {
   }>
 }
 
+interface LinkedPracticeArea {
+  title: string
+  slug: string
+}
+
+interface TeamAccreditation {
+  title: string
+  issuingBody?: string | null
+  year?: string | null
+  url?: string | null
+}
+
+interface TeamAward {
+  title: string
+  organization?: string | null
+  year?: string | null
+  description?: string | null
+}
+
 interface TeamMemberDetail {
   id: string
   name: string
@@ -30,7 +48,9 @@ interface TeamMemberDetail {
   imageUrl: string
   background?: any
   backgroundFallback?: string[]
-  practiceAreas: SkillItem[]
+  practiceAreas: LinkedPracticeArea[]
+  accreditations?: TeamAccreditation[]
+  awards?: TeamAward[]
   contact: {
     email?: string
     phone?: string
@@ -58,9 +78,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'Prior to founding her senior advisory practice at A L Law, Amelia led the corporate litigation practice at a premier Magic Circle firm in the City of London and served on several legal oversight commissions.',
     ],
     practiceAreas: [
-      { label: 'Corporate & Commercial Law', percentage: 95 },
-      { label: 'Regulatory Compliance & Governance', percentage: 90 },
-      { label: 'Strategic Cross-Border Disputes', percentage: 85 },
+      { title: 'Corporate & Commercial Law', slug: 'corporate-commercial-law' },
+      { title: 'Regulatory Compliance & Governance', slug: 'regulatory-compliance-governance' },
+      { title: 'Strategic Cross-Border Disputes', slug: 'strategic-cross-border-disputes' },
     ],
     contact: {
       email: 'a.clover@al-lawassociates.com',
@@ -86,9 +106,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'Steve is frequently retained to draft comprehensive regulatory compliance roadmaps and defend complex disciplinary investigations before healthcare governing bodies in the United Kingdom.',
     ],
     practiceAreas: [
-      { label: 'Healthcare Regulation', percentage: 92 },
-      { label: 'Medical Governance', percentage: 88 },
-      { label: 'Institutional Compliance', percentage: 80 },
+      { title: 'Healthcare Regulation', slug: 'healthcare-regulation' },
+      { title: 'Medical Governance', slug: 'medical-governance' },
+      { title: 'Institutional Compliance', slug: 'institutional-compliance' },
     ],
     contact: {
       email: 's.rhodes@al-lawassociates.com',
@@ -113,9 +133,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'With profound technical insight into underwriting criteria and policy risk covenants, Grace represents institutional underwriters and corporate insureds in multi-million-pound commercial claims.',
     ],
     practiceAreas: [
-      { label: 'Commercial Insurance & Underwriting', percentage: 94 },
-      { label: 'Reinsurance Litigation', percentage: 86 },
-      { label: 'Financial Dispute Resolution', percentage: 82 },
+      { title: 'Commercial Insurance & Underwriting', slug: 'commercial-insurance-underwriting' },
+      { title: 'Reinsurance Litigation', slug: 'reinsurance-litigation' },
+      { title: 'Financial Dispute Resolution', slug: 'financial-dispute-resolution' },
     ],
     contact: {
       email: 'g.elizabeth@al-lawassociates.com',
@@ -140,9 +160,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'Michael James has extensive expertise resolving contentious dispute claims and regulatory reviews. He delivers decisive advice designed to protect assets and achieve rapid settlement where commercial viability dictates.',
     ],
     practiceAreas: [
-      { label: 'Claims Negotiation', percentage: 88 },
-      { label: 'Contentious Property Claims', percentage: 84 },
-      { label: 'Arbitration', percentage: 76 },
+      { title: 'Claims Negotiation', slug: 'claims-negotiation' },
+      { title: 'Contentious Property Claims', slug: 'contentious-property-claims' },
+      { title: 'Arbitration', slug: 'arbitration' },
     ],
     contact: {
       email: 'm.james@al-lawassociates.com',
@@ -166,9 +186,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'Tommy leads intellectual property protection, brand strategy enforcement, and trademark licensing for enterprise and boutique luxury clients throughout the UK and internationally.',
     ],
     practiceAreas: [
-      { label: 'Intellectual Property', percentage: 91 },
-      { label: 'Brand & Trademark Licensing', percentage: 87 },
-      { label: 'Copyright Protection', percentage: 82 },
+      { title: 'Intellectual Property', slug: 'intellectual-property' },
+      { title: 'Brand & Trademark Licensing', slug: 'brand-trademark-licensing' },
+      { title: 'Copyright Protection', slug: 'copyright-protection' },
     ],
     contact: {
       email: 't.hilfiger@al-lawassociates.com',
@@ -192,9 +212,9 @@ const fallbackTeamDetails: Record<string, TeamMemberDetail> = {
       'Florence Welch provides comprehensive leadership across our corporate dispute teams, overseeing complex High Court litigation, international arbitration, and strategic commercial settlements.',
     ],
     practiceAreas: [
-      { label: 'High Court Litigation', percentage: 96 },
-      { label: 'International Arbitration', percentage: 90 },
-      { label: 'Corporate Dispute Strategy', percentage: 88 },
+      { title: 'High Court Litigation', slug: 'high-court-litigation' },
+      { title: 'International Arbitration', slug: 'international-arbitration' },
+      { title: 'Corporate Dispute Strategy', slug: 'corporate-dispute-strategy' },
     ],
     contact: {
       email: 'f.welch@al-lawassociates.com',
@@ -229,6 +249,7 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
           equals: slug,
         },
       },
+      depth: 2,
       limit: 1,
     })
 
@@ -239,16 +260,36 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
         avatarUrl = doc.avatar.url
       }
 
-      const practiceAreas: SkillItem[] =
-        Array.isArray(doc.practiceAreas) && doc.practiceAreas.length > 0
-          ? doc.practiceAreas.map((pa: any) => ({
-              label: pa.label,
-              percentage: Number(pa.percentage) || 80,
+      const practiceAreas: LinkedPracticeArea[] = Array.isArray(doc.practiceAreas)
+        ? doc.practiceAreas
+            .filter((pa: any) => pa && typeof pa === 'object' && pa.slug && pa.title)
+            .map((pa: any) => ({
+              title: String(pa.title),
+              slug: String(pa.slug),
             }))
-          : [
-              { label: 'Corporate & Commercial Law', percentage: 90 },
-              { label: 'Commercial Litigation', percentage: 85 },
-            ]
+        : []
+
+      const accreditations: TeamAccreditation[] = Array.isArray(doc.accreditations)
+        ? doc.accreditations
+            .filter((a: any) => a && a.title)
+            .map((a: any) => ({
+              title: String(a.title),
+              issuingBody: a.issuingBody || null,
+              year: a.year || null,
+              url: a.url || null,
+            }))
+        : []
+
+      const awards: TeamAward[] = Array.isArray(doc.awards)
+        ? doc.awards
+            .filter((a: any) => a && a.title)
+            .map((a: any) => ({
+              title: String(a.title),
+              organization: a.organization || null,
+              year: a.year || null,
+              description: a.description || null,
+            }))
+        : []
 
       member = {
         id: String(doc.id),
@@ -259,6 +300,8 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
         imageUrl: avatarUrl,
         background: doc.background,
         practiceAreas,
+        accreditations,
+        awards,
         contact: {
           email: doc.contact?.email,
           phone: doc.contact?.phone,
@@ -452,15 +495,108 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                   )}
                 </div>
 
-                {/* Practice Areas Section (replaces Professional Skills) */}
-                <div className="team__single-right-skill">
-                  <h3>Practice Areas</h3>
-                  <p>
-                    Specialised expertise and strategic capabilities honed through extensive
-                    courtroom advocacy, transaction leadership, and advisory counsel.
-                  </p>
-                  <SkillBars skills={member.practiceAreas} />
-                </div>
+                {/* Practice Areas Section — synced with PracticeAreas collection (clickable, no scale bars) */}
+                {member.practiceAreas.length > 0 && (
+                  <div className="team__single-right-skill mb-10">
+                    <h3>Practice Areas</h3>
+                    <p className="mb-5">
+                      Explore the legal practice areas {member.name} advises on:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {member.practiceAreas.map((pa) => (
+                        <Link
+                          key={pa.slug}
+                          href={`/practice-areas/${pa.slug}`}
+                          className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-background hover:border-brand-crimson transition-colors"
+                        >
+                          <span className="font-heading font-semibold text-sm text-brand-charcoal dark:text-brand-white group-hover:text-brand-crimson transition-colors">
+                            {pa.title}
+                          </span>
+                          <i
+                            className="far fa-chevron-double-right text-xs text-brand-crimson shrink-0 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          ></i>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Accreditations Section */}
+                {member.accreditations && member.accreditations.length > 0 && (
+                  <div className="team__single-right-experience mb-10">
+                    <h3>Accreditations</h3>
+                    <ul className="space-y-3 mt-4">
+                      {member.accreditations.map((acc, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                        >
+                          <i
+                            className="fal fa-badge-check text-brand-crimson text-lg mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          ></i>
+                          <div className="min-w-0">
+                            <p className="font-heading font-semibold text-brand-charcoal dark:text-brand-white m-0">
+                              {acc.url ? (
+                                <a
+                                  href={acc.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="hover:text-brand-crimson transition-colors"
+                                >
+                                  {acc.title}
+                                </a>
+                              ) : (
+                                acc.title
+                              )}
+                            </p>
+                            {(acc.issuingBody || acc.year) && (
+                              <p className="text-xs text-brand-slate dark:text-gray-400 mt-1 m-0">
+                                {[acc.issuingBody, acc.year].filter(Boolean).join(' · ')}
+                              </p>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Awards Section */}
+                {member.awards && member.awards.length > 0 && (
+                  <div className="team__single-right-experience mb-10">
+                    <h3>Awards</h3>
+                    <ul className="space-y-3 mt-4">
+                      {member.awards.map((award, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                        >
+                          <i
+                            className="fal fa-trophy text-brand-crimson text-lg mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          ></i>
+                          <div className="min-w-0">
+                            <p className="font-heading font-semibold text-brand-charcoal dark:text-brand-white m-0">
+                              {award.title}
+                            </p>
+                            {(award.organization || award.year) && (
+                              <p className="text-xs text-brand-slate dark:text-gray-400 mt-1 m-0">
+                                {[award.organization, award.year].filter(Boolean).join(' · ')}
+                              </p>
+                            )}
+                            {award.description && (
+                              <p className="text-sm text-brand-slate dark:text-gray-300 mt-2 m-0 leading-relaxed">
+                                {award.description}
+                              </p>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 {/* Direct Consultation / Contact Inquiry Form */}
                 <TeamContactForm memberName={member.name} />

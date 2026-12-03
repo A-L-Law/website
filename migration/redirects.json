@@ -1,0 +1,908 @@
+[
+  {
+    "from": "/our-services",
+    "to": "/practice-areas",
+    "statusCode": 301,
+    "reason": "Services hub renamed to Practice Areas"
+  },
+  {
+    "from": "/our-services/corporate-commercial-law",
+    "to": "/practice-areas/corporate-and-commercial",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to new Main Category"
+  },
+  {
+    "from": "/our-services/family-law",
+    "to": "/practice-areas/family-and-relationships",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to new Main Category"
+  },
+  {
+    "from": "/our-services/children-law",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to Children Matters"
+  },
+  {
+    "from": "/our-services/family-law/child-arrangement-orders",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service consolidated into Children Matters"
+  },
+  {
+    "from": "/our-services/family-law/change-of-name",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service consolidated into Children Matters"
+  },
+  {
+    "from": "/our-services/public-law",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy WP service consolidated into Children Matters"
+  },
+  {
+    "from": "/public-law-care-proceedings",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy root service consolidated into Children Matters"
+  },
+  {
+    "from": "/surrogacy",
+    "to": "/practice-areas/children-matters",
+    "statusCode": 301,
+    "reason": "Legacy root service consolidated into Children Matters"
+  },
+  {
+    "from": "/cohabitation",
+    "to": "/practice-areas/cohabitation",
+    "statusCode": 301,
+    "reason": "Legacy root service mapped to Cohabitation"
+  },
+  {
+    "from": "/our-services/family-law/cohabitation-agreements",
+    "to": "/practice-areas/cohabitation",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service mapped to Cohabitation"
+  },
+  {
+    "from": "/our-services/family-law/divorce-nullity-judicial-separation",
+    "to": "/practice-areas/divorce-and-separation",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service mapped to Divorce and Separation"
+  },
+  {
+    "from": "/our-services/family-law/divorce-financial-settlements",
+    "to": "/practice-areas/finance",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service mapped to Finance"
+  },
+  {
+    "from": "/our-services/family-law/domestic-abuse",
+    "to": "/practice-areas/domestic-abuse",
+    "statusCode": 301,
+    "reason": "Legacy WP sub-service mapped to Domestic Abuse"
+  },
+  {
+    "from": "/our-services/dispute-resolution",
+    "to": "/practice-areas/litigation-and-dispute-resolution",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to Litigation and Dispute Resolution"
+  },
+  {
+    "from": "/our-services/wills-trust-probate-law",
+    "to": "/practice-areas/wills-trusts-and-probate",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to Wills, Trusts and Probate"
+  },
+  {
+    "from": "/our-services/probate-estate-administration",
+    "to": "/practice-areas/estate-administration",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to Estate Administration"
+  },
+  {
+    "from": "/our-services/contentious-probate-will-disputes",
+    "to": "/practice-areas/litigation-and-dispute-resolution",
+    "statusCode": 301,
+    "reason": "Legacy WP service mapped to Litigation and Dispute Resolution"
+  },
+  {
+    "from": "/our-team",
+    "to": "/team",
+    "statusCode": 301,
+    "reason": "Team hub moved to /team"
+  },
+  {
+    "from": "/our-team/amanjit-lalli",
+    "to": "/team/amanjit-lalli",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug]"
+  },
+  {
+    "from": "/our-team/gavin-brown",
+    "to": "/team/gavin-brown",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug]"
+  },
+  {
+    "from": "/our-team/nazmin-sultan-khan",
+    "to": "/team/nazmin-sultan-khan",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug]"
+  },
+  {
+    "from": "/our-team/sergio-filonenko-kibu-2",
+    "to": "/team/sergio-filonenko-kibu",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug] with cleaned slug"
+  },
+  {
+    "from": "/our-team/kiran-sandhu",
+    "to": "/team/kiran-sandhu",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug]"
+  },
+  {
+    "from": "/our-team/idnan-deen",
+    "to": "/team/idnan-deen",
+    "statusCode": 301,
+    "reason": "Team bio moved to /team/[slug]"
+  },
+  {
+    "from": "/blog",
+    "to": "/guides",
+    "statusCode": 301,
+    "reason": "Legacy blog archive moved to /guides"
+  },
+  {
+    "from": "/free-consultation",
+    "to": "/contact",
+    "statusCode": 301,
+    "reason": "Consolidated into Contact page"
+  },
+  {
+    "from": "/contact-us",
+    "to": "/contact",
+    "statusCode": 301,
+    "reason": "Normalized contact route"
+  },
+  {
+    "from": "/testimonials",
+    "to": "/",
+    "statusCode": 301,
+    "reason": "Testimonials synced to collection rather than standalone page"
+  },
+  {
+    "from": "/reviews",
+    "to": "/",
+    "statusCode": 301,
+    "reason": "Reviews synced to collection rather than standalone page"
+  },
+  {
+    "from": "/lawconnect",
+    "to": "/",
+    "statusCode": 301,
+    "reason": "LawConnect retired"
+  },
+  {
+    "from": "/job/family-solicitor",
+    "to": "/vacancies/family-solicitor",
+    "statusCode": 301,
+    "reason": "WP Job Manager listing moved to /vacancies/[slug]"
+  },
+  {
+    "from": "/job/civil-litigation-solicitor",
+    "to": "/vacancies/civil-litigation-solicitor",
+    "statusCode": 301,
+    "reason": "WP Job Manager listing moved to /vacancies/[slug]"
+  },
+  {
+    "from": "/mirror-uk-child-order-usa-eu",
+    "to": "/guides/mirror-uk-child-order-usa-eu",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/specific-issue-order-name-change",
+    "to": "/guides/specific-issue-order-name-change",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/amanjit-lalli-wins-resolution-children-lawyer-award-2026",
+    "to": "/news/amanjit-lalli-wins-resolution-children-lawyer-award-2026",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/enforcing-uk-child-orders-abroad",
+    "to": "/guides/enforcing-uk-child-orders-abroad",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/mirror-orders-family-law-guide",
+    "to": "/guides/mirror-orders-family-law-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/special-guardianship-order-vs-care-order",
+    "to": "/guides/special-guardianship-order-vs-care-order",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/lpa-undue-influence-protection",
+    "to": "/guides/lpa-undue-influence-protection",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/2026-child-retention-laws-crime-bill",
+    "to": "/guides/2026-child-retention-laws-crime-bill",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/recovery-order-for-child-abroad-guide",
+    "to": "/guides/recovery-order-for-child-abroad-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/how-frequently-should-you-update-your-will",
+    "to": "/guides/how-frequently-should-you-update-your-will",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/child-not-returned-after-holiday-retention-uk",
+    "to": "/guides/child-not-returned-after-holiday-retention-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/wrongful-retention-of-a-child-uk-guide",
+    "to": "/guides/wrongful-retention-of-a-child-uk-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/psychological-harm-grave-risk-defense",
+    "to": "/guides/psychological-harm-grave-risk-defense",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/2026-child-abduction-law-protective-measures",
+    "to": "/guides/2026-child-abduction-law-protective-measures",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/proving-grave-risk-article-13b-hague-convention",
+    "to": "/guides/proving-grave-risk-article-13b-hague-convention",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/article-13b-hague-convention-grave-risk",
+    "to": "/guides/article-13b-hague-convention-grave-risk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/can-my-solicitor-help-me-stay-in-my-own-home",
+    "to": "/news/can-my-solicitor-help-me-stay-in-my-own-home",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/high-court-medical-treatment-order-guide",
+    "to": "/guides/high-court-medical-treatment-order-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/wardship-high-court-uk-dynamic-duo",
+    "to": "/guides/wardship-high-court-uk-dynamic-duo",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/inherent-jurisdiction-high-court-family-law",
+    "to": "/guides/inherent-jurisdiction-high-court-family-law",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/seizing-travel-documents-high-court-guide",
+    "to": "/guides/seizing-travel-documents-high-court-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/emergency-child-abduction-prevention-guide",
+    "to": "/guides/emergency-child-abduction-prevention-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/child-abduction-port-alert-uk",
+    "to": "/guides/child-abduction-port-alert-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/high-court-tipstaff-duties-child-abduction",
+    "to": "/guides/high-court-tipstaff-duties-child-abduction",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/breaking-a-prohibited-steps-order-enforcement",
+    "to": "/guides/breaking-a-prohibited-steps-order-enforcement",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/pso-application-process-uk-guide",
+    "to": "/guides/pso-application-process-uk-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/stopping-a-parent-moving-a-child-pso",
+    "to": "/guides/stopping-a-parent-moving-a-child-pso",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/prohibited-steps-order-uk-guide",
+    "to": "/guides/prohibited-steps-order-uk-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/what-to-do-when-valuable-items-have-gone-missing-during-probate",
+    "to": "/guides/what-to-do-when-valuable-items-have-gone-missing-during-probate",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/emergency-court-of-protection-order-how-to-stop-a-legal-crisis-before-its-too-late",
+    "to": "/guides/emergency-court-of-protection-order-how-to-stop-a-legal-crisis-before-its-too-late",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/property-and-affairs-deputy-duties",
+    "to": "/guides/property-and-affairs-deputy-duties",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/deputyship-application-uk",
+    "to": "/guides/deputyship-application-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/a-beginners-guide-to-navigating-the-court-of-protection-procedure",
+    "to": "/guides/a-beginners-guide-to-navigating-the-court-of-protection-procedure",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/divorce-and-your-will-why-separation-should-prompt-immediate-estate-planning",
+    "to": "/guides/divorce-and-your-will-why-separation-should-prompt-immediate-estate-planning",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/how-to-spot-and-prevent-predatory-marriages-in-estate-planning",
+    "to": "/guides/how-to-spot-and-prevent-predatory-marriages-in-estate-planning",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/prenuptial-agreements-in-the-uk-protecting-assets-children-and-future-peace-of-mind",
+    "to": "/guides/prenuptial-agreements-in-the-uk-protecting-assets-children-and-future-peace-of-mind",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/paper-wills-vs-digital-storage-should-you-still-keep-the-original",
+    "to": "/guides/paper-wills-vs-digital-storage-should-you-still-keep-the-original",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/fathers-rights-uk",
+    "to": "/guides/fathers-rights-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/property-and-financial-affairs-lpa-the-crucial-reasons-family-is-the-wrong-choice",
+    "to": "/guides/property-and-financial-affairs-lpa-the-crucial-reasons-family-is-the-wrong-choice",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/family-court-reforms-national-rollout",
+    "to": "/guides/family-court-reforms-national-rollout",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/interim-care-orders-parents-guide",
+    "to": "/guides/interim-care-orders-parents-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/unfair-court-transcript-costs-the-revolutionary-ai-trial-that-will-slash-your-fees",
+    "to": "/news/unfair-court-transcript-costs-the-revolutionary-ai-trial-that-will-slash-your-fees",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/international-child-abduction-4-urgent-steps-to-safely-bring-your-child-home",
+    "to": "/guides/international-child-abduction-4-urgent-steps-to-safely-bring-your-child-home",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/occupation-order-protect-family-home",
+    "to": "/guides/occupation-order-protect-family-home",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/allegations-during-divorce-4-vital-steps-to-safely-protect-your-position",
+    "to": "/guides/allegations-during-divorce-4-vital-steps-to-safely-protect-your-position",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/probate-myths-5-costly-traps-you-must-avoid",
+    "to": "/guides/probate-myths-5-costly-traps-you-must-avoid",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/hague-convention-return-order-6-secrets-to-setting-one-aside",
+    "to": "/guides/hague-convention-return-order-6-secrets-to-setting-one-aside",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/children-act-1989-3-critical-sections-you-need-to-understand",
+    "to": "/guides/children-act-1989-3-critical-sections-you-need-to-understand",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/divorcing-a-narcissist-divorce-involving-narcissism-england-wales",
+    "to": "/guides/divorcing-a-narcissist-divorce-involving-narcissism-england-wales",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/private-law-family-court-reforms-what-parents-need-to-know-about-the-national-rollout",
+    "to": "/news/private-law-family-court-reforms-what-parents-need-to-know-about-the-national-rollout",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/amplifying-the-voice-of-the-child-cafcass-launches-new-film-to-support-children-in-family-court",
+    "to": "/news/amplifying-the-voice-of-the-child-cafcass-launches-new-film-to-support-children-in-family-court",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/elder-financial-abuse-warning-signs-protection",
+    "to": "/guides/elder-financial-abuse-warning-signs-protection",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-changing-landscape-of-informal-wills",
+    "to": "/guides/the-changing-landscape-of-informal-wills",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/does-marriage-revoke-a-will-in-england-and-wales",
+    "to": "/guides/does-marriage-revoke-a-will-in-england-and-wales",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/divorce-day-2026-understanding-the-facts-behind-the-january-divorce-phenomenon",
+    "to": "/guides/divorce-day-2026-understanding-the-facts-behind-the-january-divorce-phenomenon",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/why-you-should-consider-providing-for-grandchildren-in-your-will",
+    "to": "/guides/why-you-should-consider-providing-for-grandchildren-in-your-will",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/difference-between-deputyship-and-power-of-attorney-whats-best-for-you",
+    "to": "/guides/difference-between-deputyship-and-power-of-attorney-whats-best-for-you",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/business-succession-planning-protecting-your-company-in-your-will",
+    "to": "/guides/business-succession-planning-protecting-your-company-in-your-will",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/how-to-challenge-a-will-in-england-and-wales-a-complete-guide",
+    "to": "/guides/how-to-challenge-a-will-in-england-and-wales-a-complete-guide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/charitable-legacies-and-wills-structuring-your-legacy-effectively",
+    "to": "/guides/charitable-legacies-and-wills-structuring-your-legacy-effectively",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-hague-convention-and-international-child-abduction-a-complete-guide-for-parents",
+    "to": "/guides/the-hague-convention-and-international-child-abduction-a-complete-guide-for-parents",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/probate-and-property-key-legal-considerations-for-your-family-home",
+    "to": "/guides/probate-and-property-key-legal-considerations-for-your-family-home",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/cross-border-inheritance-disputes",
+    "to": "/guides/cross-border-inheritance-disputes",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/inheritance-tax-changes-2026",
+    "to": "/guides/inheritance-tax-changes-2026",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/probate-myths-mistakes-avoiding-costly-probate-errors",
+    "to": "/guides/probate-myths-mistakes-avoiding-costly-probate-errors",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/modernising-wills-for-blended-and-diverse-families",
+    "to": "/guides/modernising-wills-for-blended-and-diverse-families",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/why-careful-planning-is-essential-if-you-have-estranged-family-members",
+    "to": "/guides/why-careful-planning-is-essential-if-you-have-estranged-family-members",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/safeguarding-against-trust-probate-fraud-latest-trends-and-how-to-protect-estates",
+    "to": "/guides/safeguarding-against-trust-probate-fraud-latest-trends-and-how-to-protect-estates",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/trust-disputes-what-every-beneficiary-and-trustee-needs-to-know",
+    "to": "/guides/trust-disputes-what-every-beneficiary-and-trustee-needs-to-know",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-hidden-risks-of-dying-intestate-why-having-a-will-matters-for-your-loved-ones",
+    "to": "/guides/the-hidden-risks-of-dying-intestate-why-having-a-will-matters-for-your-loved-ones",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/digital-legacy-planning-why-your-will-should-include-photos-emails-online-accounts",
+    "to": "/guides/digital-legacy-planning-why-your-will-should-include-photos-emails-online-accounts",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/sqe-experience",
+    "to": "/guides/sqe-experience",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/health-and-welfare-lasting-power-of-attorney-supporting-loved-ones-when-they-cannot-decide",
+    "to": "/guides/health-and-welfare-lasting-power-of-attorney-supporting-loved-ones-when-they-cannot-decide",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/contentious-probate-resolving-disputes-over-wills-estates-and-inheritance",
+    "to": "/guides/contentious-probate-resolving-disputes-over-wills-estates-and-inheritance",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/what-happens-to-a-business-when-the-owner-dies",
+    "to": "/guides/what-happens-to-a-business-when-the-owner-dies",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/law-society-calls-for-solicitors-to-gain-greater-legal-aid-powers-after-cyber-attack",
+    "to": "/news/law-society-calls-for-solicitors-to-gain-greater-legal-aid-powers-after-cyber-attack",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/legal-process-of-name-change-for-adults-in-the-uk",
+    "to": "/guides/legal-process-of-name-change-for-adults-in-the-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/changing-a-childs-name-legal-considerations",
+    "to": "/guides/changing-a-childs-name-legal-considerations",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/legal-aid-agency-cyber-attack",
+    "to": "/news/legal-aid-agency-cyber-attack",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to News hub"
+  },
+  {
+    "from": "/legal-procedures-for-changing-your-name",
+    "to": "/guides/legal-procedures-for-changing-your-name",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/allow-electronic-wills-say-the-law-commission",
+    "to": "/guides/allow-electronic-wills-say-the-law-commission",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/international-custody-arrangements-challenges-and-solutions",
+    "to": "/guides/international-custody-arrangements-challenges-and-solutions",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/non-molestation-orders-protection-from-domestic-abuse",
+    "to": "/guides/non-molestation-orders-protection-from-domestic-abuse",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/parental-alienation-signs-and-solutions",
+    "to": "/guides/parental-alienation-signs-and-solutions",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/understanding-what-a-codicil-is-updating-your-will-the-right-way",
+    "to": "/guides/understanding-what-a-codicil-is-updating-your-will-the-right-way",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/child-arrangement-orders-resolving-disputes",
+    "to": "/guides/child-arrangement-orders-resolving-disputes",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/child-custody-visitation-rights-in-the-uk",
+    "to": "/guides/child-custody-visitation-rights-in-the-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/unmarried-partners-rights-after-death-in-the-uk-what-happens-if-a-cohabiting-partner-dies",
+    "to": "/guides/unmarried-partners-rights-after-death-in-the-uk-what-happens-if-a-cohabiting-partner-dies",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/ending-cohabitation-legal-considerations-for-unmarried-couples-ending-things",
+    "to": "/guides/ending-cohabitation-legal-considerations-for-unmarried-couples-ending-things",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/creating-a-cohabitation-agreement-in-the-uk-what-to-include-why-they-matter",
+    "to": "/guides/creating-a-cohabitation-agreement-in-the-uk-what-to-include-why-they-matter",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/missing-beneficiaries-in-wills-what-executors-should-do",
+    "to": "/guides/missing-beneficiaries-in-wills-what-executors-should-do",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/legal-rights-for-cohabiting-couples-in-the-uk",
+    "to": "/guides/legal-rights-for-cohabiting-couples-in-the-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/high-net-worth-divorce-a-guide-to-complex-financial-settlements",
+    "to": "/guides/high-net-worth-divorce-a-guide-to-complex-financial-settlements",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/assisted-dying-bill-uk",
+    "to": "/guides/assisted-dying-bill-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/modifying-financial-orders-can-you-change-a-court-order",
+    "to": "/guides/modifying-financial-orders-can-you-change-a-court-order",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/navigating-complex-financial-orders-in-divorce",
+    "to": "/guides/navigating-complex-financial-orders-in-divorce",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/enforcing-a-financial-court-order-what-to-do-if-your-ex-refuses-to-pay",
+    "to": "/guides/enforcing-a-financial-court-order-what-to-do-if-your-ex-refuses-to-pay",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/understanding-the-probate-process-uk",
+    "to": "/guides/understanding-the-probate-process-uk",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/understanding-financial-orders-in-divorce",
+    "to": "/guides/understanding-financial-orders-in-divorce",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/lasting-power-of-attorney-protecting-autonomy-and-future-decisions",
+    "to": "/guides/lasting-power-of-attorney-protecting-autonomy-and-future-decisions",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/preventing-domestic-abuse-strategies-legal-protections-and-community-support",
+    "to": "/guides/preventing-domestic-abuse-strategies-legal-protections-and-community-support",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/break-the-cycle-empowering-survivors",
+    "to": "/guides/break-the-cycle-empowering-survivors",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/legal-remedies-for-victims-of-domestic-abuse",
+    "to": "/guides/legal-remedies-for-victims-of-domestic-abuse",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-impact-of-divorce-on-children-understanding-and-supporting-their-needs",
+    "to": "/guides/the-impact-of-divorce-on-children-understanding-and-supporting-their-needs",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/navigating-divorce-process",
+    "to": "/guides/navigating-divorce-process",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/financial-remedies-on-divorce-and-dissolution",
+    "to": "/guides/financial-remedies-on-divorce-and-dissolution",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/who-pays-private-school-fees-after-divorce-or-separation",
+    "to": "/guides/who-pays-private-school-fees-after-divorce-or-separation",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/recognising-signs-of-domestic-abuse",
+    "to": "/guides/recognising-signs-of-domestic-abuse",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/navigating-allegations-of-alienating-behaviours-in-family-courts",
+    "to": "/guides/navigating-allegations-of-alienating-behaviours-in-family-courts",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/crypto-assets-in-divorce-a-new-frontier-in-family-law",
+    "to": "/guides/crypto-assets-in-divorce-a-new-frontier-in-family-law",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-risks-of-a-diy-will",
+    "to": "/guides/the-risks-of-a-diy-will",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/how-the-2024-budget-could-affect-your-estate-planning",
+    "to": "/guides/how-the-2024-budget-could-affect-your-estate-planning",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/when-and-how-to-make-an-application-pursuant-to-section-37-of-the-matrimonial-cause-act-1973",
+    "to": "/guides/when-and-how-to-make-an-application-pursuant-to-section-37-of-the-matrimonial-cause-act-1973",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/sqe-a-benefit-or-detriment-to-diversity-and-inclusiveness",
+    "to": "/guides/sqe-a-benefit-or-detriment-to-diversity-and-inclusiveness",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/domestic-abuse-in-financial-remedy-proceedings",
+    "to": "/guides/domestic-abuse-in-financial-remedy-proceedings",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/financial-implications-of-divorce",
+    "to": "/guides/financial-implications-of-divorce",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/the-benefits-of-alternative-dispute-resolution",
+    "to": "/guides/the-benefits-of-alternative-dispute-resolution",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  },
+  {
+    "from": "/managing-emotions-during-divorce",
+    "to": "/guides/managing-emotions-during-divorce",
+    "statusCode": 301,
+    "reason": "Legacy WP post moved to Guides hub"
+  }
+]

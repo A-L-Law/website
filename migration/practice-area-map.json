@@ -1,0 +1,214 @@
+{
+  "version": "1.0",
+  "description": "Maps the new A L Law Practice Areas hierarchy (4 Main Categories + 21 Sub-Categories) and links legacy WordPress service/category slugs to this taxonomy.",
+  "mainCategories": [
+    {
+      "title": "Corporate and Commercial",
+      "slug": "corporate-and-commercial",
+      "icon": "Briefcase",
+      "summary": "Strategic corporate and commercial legal advice for businesses, founders, investors, and boards across the UK and internationally.",
+      "subCategories": [
+        {
+          "title": "Commercial Agreements",
+          "slug": "commercial-agreements",
+          "icon": "FileText",
+          "summary": "Drafting, reviewing, and negotiating robust commercial contracts tailored to protect your business interests and manage operational risk."
+        },
+        {
+          "title": "Mergers and Acquisitions",
+          "slug": "mergers-and-acquisitions",
+          "icon": "Building2",
+          "summary": "End-to-end legal representation for share and asset acquisitions, disposals, joint ventures, and corporate restructurings."
+        },
+        {
+          "title": "Private Equity Investment",
+          "slug": "private-equity-investment",
+          "icon": "Landmark",
+          "summary": "Commercially driven advice for private equity funds, management teams, and high-growth companies on investments, funding rounds, and exits."
+        }
+      ]
+    },
+    {
+      "title": "Family and Relationships",
+      "slug": "family-and-relationships",
+      "icon": "Users",
+      "summary": "Compassionate, specialist family law advice covering divorce, financial settlements, children matters, cohabitation, and protective injunctions.",
+      "subCategories": [
+        {
+          "title": "Children Matters",
+          "slug": "children-matters",
+          "icon": "Users",
+          "summary": "Child-focused representation in child arrangement orders, international relocation, child abduction, specific issue orders, and care proceedings."
+        },
+        {
+          "title": "Cohabitation",
+          "slug": "cohabitation",
+          "icon": "FileText",
+          "summary": "Clear advice on cohabitation agreements, TOLATA property disputes, and legal rights for unmarried couples living together or separating."
+        },
+        {
+          "title": "Divorce and Separation",
+          "slug": "divorce-and-separation",
+          "icon": "Scale",
+          "summary": "Guidance through no-fault divorce, civil partnership dissolution, and judicial separation with a focus on dignity and practical resolution."
+        },
+        {
+          "title": "Domestic Abuse",
+          "slug": "domestic-abuse",
+          "icon": "ShieldCheck",
+          "summary": "Urgent, confidential legal protection including Non-Molestation Orders and Occupation Orders to safeguard you and your family."
+        },
+        {
+          "title": "Family Mediation",
+          "slug": "family-mediation",
+          "icon": "Scale",
+          "summary": "Constructive, out-of-court dispute resolution helping families reach fair, durable agreements on children and finances."
+        },
+        {
+          "title": "Finance",
+          "slug": "finance",
+          "icon": "Landmark",
+          "summary": "Strategic representation in divorce financial remedies, high-net-worth asset division, pensions, business interests, and maintenance."
+        },
+        {
+          "title": "Pre and Post Nups",
+          "slug": "pre-and-post-nups",
+          "icon": "FileText",
+          "summary": "Bespoke prenuptial and postnuptial agreements designed to protect family wealth, business assets, and inheritance with clarity."
+        }
+      ]
+    },
+    {
+      "title": "Litigation and Dispute Resolution",
+      "slug": "litigation-and-dispute-resolution",
+      "icon": "Gavel",
+      "summary": "Decisive, commercially focused dispute resolution across High Court litigation, arbitration, regulatory defence, and alternative dispute resolution.",
+      "subCategories": [
+        {
+          "title": "Commercial Disputes",
+          "slug": "commercial-disputes",
+          "icon": "Gavel",
+          "summary": "Resolving breach of contract, shareholder and partnership disputes, professional negligence, and complex commercial claims."
+        },
+        {
+          "title": "Construction Disputes",
+          "slug": "construction-disputes",
+          "icon": "Building2",
+          "summary": "Specialist representation in construction adjudications, TCC litigation, delay and defect claims, and payment disputes."
+        },
+        {
+          "title": "Employment Disputes",
+          "slug": "employment-disputes",
+          "icon": "Briefcase",
+          "summary": "Advice and tribunal representation for employers and senior executives on unfair dismissal, discrimination, restrictive covenants, and settlement agreements."
+        },
+        {
+          "title": "Insolvency and Restructuring",
+          "slug": "insolvency-and-restructuring",
+          "icon": "Landmark",
+          "summary": "Practical advice on corporate turnaround, directors' duties, winding-up petitions, administrations, and contentious insolvency."
+        },
+        {
+          "title": "International Arbitration",
+          "slug": "international-arbitration",
+          "icon": "Scale",
+          "summary": "Cross-border arbitration advocacy and enforcement under LCIA, ICC, UNCITRAL, and other major institutional rules."
+        },
+        {
+          "title": "White Collar Crime",
+          "slug": "white-collar-crime",
+          "icon": "ShieldCheck",
+          "summary": "Discreet, robust defence and advisory representation in fraud, bribery, regulatory investigations, and financial crime matters."
+        }
+      ]
+    },
+    {
+      "title": "Wills, Trusts and Probate",
+      "slug": "wills-trusts-and-probate",
+      "icon": "FileText",
+      "summary": "Thoughtful private client planning for wills, estate administration, probate, trusts, lasting powers of attorney, and Court of Protection matters.",
+      "subCategories": [
+        {
+          "title": "Court of Protection",
+          "slug": "court-of-protection",
+          "icon": "ShieldCheck",
+          "summary": "Deputyship applications, statutory wills, and ongoing guidance for families supporting loved ones who lack mental capacity."
+        },
+        {
+          "title": "Estate Administration",
+          "slug": "estate-administration",
+          "icon": "FileText",
+          "summary": "Comprehensive, sensitive handling of estate administration, inheritance tax reporting, asset collection, and beneficiary distribution."
+        },
+        {
+          "title": "Lasting Power of Attorney",
+          "slug": "lasting-power-of-attorney",
+          "icon": "ShieldCheck",
+          "summary": "Preparing and registering Property & Financial Affairs and Health & Welfare Lasting Powers of Attorney to safeguard future decision-making."
+        },
+        {
+          "title": "Probate",
+          "slug": "probate",
+          "icon": "Scale",
+          "summary": "Clear, efficient assistance obtaining Grants of Probate and Letters of Administration, including complex and cross-border estates."
+        },
+        {
+          "title": "Trusts",
+          "slug": "trusts",
+          "icon": "Landmark",
+          "summary": "Creation, administration, and restructuring of family trusts, asset protection trusts, and succession vehicles."
+        },
+        {
+          "title": "Wills",
+          "slug": "wills",
+          "icon": "FileText",
+          "summary": "Tailored wills and estate planning designed to protect your loved ones, reflect complex family dynamics, and mitigate inheritance tax."
+        }
+      ]
+    }
+  ],
+  "legacyWpServiceSlugMap": {
+    "our-services": "practice-areas",
+    "corporate-commercial-law": "corporate-and-commercial",
+    "family-law": "family-and-relationships",
+    "children-law": "children-matters",
+    "child-arrangement-orders": "children-matters",
+    "change-of-name": "children-matters",
+    "public-law": "children-matters",
+    "public-law-care-proceedings": "children-matters",
+    "surrogacy": "children-matters",
+    "cohabitation": "cohabitation",
+    "cohabitation-agreements": "cohabitation",
+    "divorce-nullity-judicial-separation": "divorce-and-separation",
+    "divorce-financial-settlements": "finance",
+    "domestic-abuse": "domestic-abuse",
+    "dispute-resolution": "litigation-and-dispute-resolution",
+    "wills-trust-probate-law": "wills-trusts-and-probate",
+    "probate-estate-administration": "estate-administration",
+    "contentious-probate-will-disputes": "litigation-and-dispute-resolution"
+  },
+  "legacyWpPostCategoryMap": {
+    "care-proceedings": "children-matters",
+    "change-of-name": "children-matters",
+    "child-abduction": "children-matters",
+    "child-arrangement-orders": "children-matters",
+    "children-matters": "children-matters",
+    "hague-convention": "children-matters",
+    "prohibited-steps-order": "children-matters",
+    "tipstaff": "children-matters",
+    "cohabitation": "cohabitation",
+    "divorce": "divorce-and-separation",
+    "marriage": "pre-and-post-nups",
+    "domestic-abuse": "domestic-abuse",
+    "financial-abuse": "domestic-abuse",
+    "financial-orders": "finance",
+    "court-of-protection": "court-of-protection",
+    "estate-planning": "wills",
+    "inheritance": "estate-administration",
+    "lasting-power-of-attorney": "lasting-power-of-attorney",
+    "wills-probate": "wills-trusts-and-probate",
+    "news": null,
+    "sqe": null,
+    "uncategorised": null
+  }
+}

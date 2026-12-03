@@ -34,6 +34,8 @@ export const Team: CollectionConfig<'team'> = {
     contact: true,
     socialLinks: true,
     practiceAreas: true,
+    accreditations: true,
+    awards: true,
   },
   admin: {
     useAsTitle: 'name',
@@ -66,10 +68,12 @@ export const Team: CollectionConfig<'team'> = {
       },
       options: [
         { label: 'Founder', value: 'founder' },
+        { label: 'Director', value: 'director' },
         { label: 'Partner', value: 'partner' },
         { label: 'Senior Solicitor', value: 'senior-solicitor' },
         { label: 'Associate', value: 'associate' },
         { label: 'Solicitor', value: 'solicitor' },
+        { label: 'Registered Foreign Lawyer', value: 'registered-foreign-lawyer' },
         { label: 'Consultant', value: 'consultant' },
         { label: 'Manager', value: 'manager' },
         { label: 'Legal Assistant', value: 'legal-assistant' },
@@ -80,7 +84,7 @@ export const Team: CollectionConfig<'team'> = {
       name: 'avatar',
       type: 'relationship',
       relationTo: 'media',
-      required: true,
+      required: false,
       admin: {
         description: 'Portrait photo of the team member (used on directory cards and profile header)',
       },
@@ -122,26 +126,83 @@ export const Team: CollectionConfig<'team'> = {
           fields: [
             {
               name: 'practiceAreas',
-              type: 'array',
-              label: 'Practice Areas & Skills',
+              type: 'relationship',
+              relationTo: 'practice-areas',
+              hasMany: true,
+              label: 'Practice Areas',
               admin: {
                 description:
-                  'Areas of legal expertise with proficiency percentage bars matching the Conbix experience layout',
+                  'Select the Practice Areas this team member advises on. Rendered as clickable links to each Practice Area page.',
+              },
+            },
+          ],
+        },
+        {
+          label: 'Accreditations & Awards',
+          fields: [
+            {
+              name: 'accreditations',
+              type: 'array',
+              label: 'Accreditations',
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Professional accreditations and memberships (e.g., Resolution Accredited Specialist, Law Society Children Law).',
               },
               fields: [
                 {
-                  name: 'label',
+                  name: 'title',
                   type: 'text',
                   required: true,
-                  label: 'Practice Area / Skill Name',
+                  label: 'Accreditation Title',
                 },
                 {
-                  name: 'percentage',
-                  type: 'number',
+                  name: 'issuingBody',
+                  type: 'text',
+                  label: 'Issuing Body (Optional)',
+                },
+                {
+                  name: 'year',
+                  type: 'text',
+                  label: 'Year (Optional)',
+                },
+                {
+                  name: 'url',
+                  type: 'text',
+                  label: 'Verification URL (Optional)',
+                },
+              ],
+            },
+            {
+              name: 'awards',
+              type: 'array',
+              label: 'Awards',
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Industry awards and recognitions (e.g., Resolution Practitioner of the Year 2026).',
+              },
+              fields: [
+                {
+                  name: 'title',
+                  type: 'text',
                   required: true,
-                  min: 0,
-                  max: 100,
-                  label: 'Proficiency Percentage (0–100)',
+                  label: 'Award Title',
+                },
+                {
+                  name: 'organization',
+                  type: 'text',
+                  label: 'Awarding Organization (Optional)',
+                },
+                {
+                  name: 'year',
+                  type: 'text',
+                  label: 'Year (Optional)',
+                },
+                {
+                  name: 'description',
+                  type: 'textarea',
+                  label: 'Short Description (Optional)',
                 },
               ],
             },

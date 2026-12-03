@@ -32,7 +32,7 @@ export const PracticeAreas: CollectionConfig<'practice-areas'> = {
   },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'icon', 'slug', 'updatedAt'],
+    defaultColumns: ['title', 'parent', 'icon', 'slug', 'updatedAt'],
   },
   fields: [
     {
@@ -231,6 +231,17 @@ export const PracticeAreas: CollectionConfig<'practice-areas'> = {
             return value
           },
         ],
+      },
+    },
+    {
+      name: 'parent',
+      type: 'relationship',
+      relationTo: 'practice-areas',
+      label: 'Parent Practice Area',
+      admin: {
+        position: 'sidebar',
+        description:
+          'Leave empty for a Main Category (e.g., Corporate and Commercial). Select a Main Category for a Sub-Category.',
       },
     },
     richResultsField('practice-areas'),

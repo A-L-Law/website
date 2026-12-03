@@ -186,6 +186,50 @@ export const Footer: GlobalConfig = {
       ],
     },
     {
+      name: 'sraBadge',
+      type: 'group',
+      label: 'SRA Digital Badge (IFrame)',
+      admin: {
+        description:
+          'Configure the Solicitors Regulation Authority (SRA) clickable digital badge iframe displayed in the footer.',
+      },
+      fields: [
+        {
+          name: 'enabled',
+          type: 'checkbox',
+          label: 'Show SRA Digital Badge',
+          defaultValue: true,
+        },
+        {
+          name: 'title',
+          type: 'text',
+          label: 'Section Heading (Optional)',
+          defaultValue: 'Regulated by the SRA',
+        },
+        {
+          name: 'iframeSrc',
+          type: 'text',
+          label: 'SRA IFrame URL',
+          defaultValue: 'https://cdn.yoshki.com/iframe/55845r.html',
+          admin: {
+            description:
+              'Official Yoshki / SRA clickable digital badge iframe source URL (SRA No. 627764).',
+          },
+        },
+      ],
+    },
+    {
+      name: 'regulatoryNotice',
+      type: 'textarea',
+      label: 'Regulatory & Legal Information',
+      defaultValue:
+        'A L Law is a trading name of A L Law Associates Ltd and registered as a company in England and Wales, Company Registration No. 7893066. Registered Office is Dudley House, 31 Lower Road, Harrow, Middlesex, HA2 0DE. A list of the directors is displayed at the above address. A L Law Associates is authorised and regulated by Solicitors Regulation Authority Registered No. 627764. VAT Reg No. 130 7933 24.',
+      admin: {
+        description:
+          'Mandatory company registration, registered office, SRA regulatory number, and VAT notice displayed in the footer.',
+      },
+    },
+    {
       name: 'subscribeBgMedia',
       type: 'upload',
       relationTo: 'media',

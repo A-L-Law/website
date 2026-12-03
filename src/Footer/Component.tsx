@@ -63,6 +63,18 @@ export async function Footer() {
           { link: { label: 'Terms of Service', type: 'custom' as const, url: '/terms-of-service' } },
         ]
 
+  // SRA Digital Badge IFrame configuration (configurable via Footer global)
+  const sraBadgeData = (footerData as any)?.sraBadge
+  const showSraBadge = sraBadgeData?.enabled !== false
+  const sraBadgeTitle = sraBadgeData?.title || 'Regulated by the SRA'
+  const sraBadgeIframeSrc =
+    sraBadgeData?.iframeSrc || 'https://cdn.yoshki.com/iframe/55845r.html'
+
+  // Mandatory Regulatory & Legal Information (configurable via Footer global)
+  const regulatoryNotice =
+    (footerData as any)?.regulatoryNotice ||
+    'A L Law is a trading name of A L Law Associates Ltd and registered as a company in England and Wales, Company Registration No. 7893066. Registered Office is Dudley House, 31 Lower Road, Harrow, Middlesex, HA2 0DE. A list of the directors is displayed at the above address. A L Law Associates is authorised and regulated by Solicitors Regulation Authority Registered No. 627764. VAT Reg No. 130 7933 24.'
+
   return (
     <footer className="mt-auto bg-brand-charcoal text-brand-white pt-28 md:pt-36 pb-8 border-t border-brand-slate/30 font-body relative z-10">
       <div className="container">
@@ -157,6 +169,40 @@ export async function Footer() {
             ))}
           </div>
         </div>
+
+        {/* Regulatory & SRA Digital Badge Section */}
+        {(showSraBadge || regulatoryNotice) && (
+          <div className="py-8 border-t border-brand-slate/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            {regulatoryNotice && (
+              <div className="max-w-4xl">
+                <p className="text-xs text-brand-ice/90 leading-relaxed font-body m-0">
+                  {regulatoryNotice}
+                </p>
+              </div>
+            )}
+
+            {showSraBadge && sraBadgeIframeSrc && (
+              <div className="shrink-0 flex flex-col items-start lg:items-end gap-2">
+                {sraBadgeTitle && (
+                  <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-ice/70">
+                    {sraBadgeTitle}
+                  </span>
+                )}
+                <div className="bg-white rounded-md p-1.5 shadow-sm border border-brand-slate/20 overflow-hidden w-[220px] h-[126px]">
+                  <iframe
+                    src={sraBadgeIframeSrc}
+                    title="Solicitors Regulation Authority Digital Badge"
+                    loading="lazy"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency
+                    className="w-full h-full border-0"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Copyright Bar matching Conbix copyright-one */}
         <div className="pt-8 border-t border-brand-slate/20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-brand-ice font-body">

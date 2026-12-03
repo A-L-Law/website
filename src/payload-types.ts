@@ -652,6 +652,10 @@ export interface PracticeArea {
   };
   publishedAt?: string | null;
   /**
+   * Leave empty for a Main Category (e.g., Corporate and Commercial). Select a Main Category for a Sub-Category.
+   */
+  parent?: (number | null) | PracticeArea;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -1279,10 +1283,12 @@ export interface Team {
    */
   jobRole:
     | 'founder'
+    | 'director'
     | 'partner'
     | 'senior-solicitor'
     | 'associate'
     | 'solicitor'
+    | 'registered-foreign-lawyer'
     | 'consultant'
     | 'manager'
     | 'legal-assistant'
@@ -1290,7 +1296,7 @@ export interface Team {
   /**
    * Portrait photo of the team member (used on directory cards and profile header)
    */
-  avatar: number | Media;
+  avatar?: (number | null) | Media;
   /**
    * Optional link to a system user account
    */
@@ -1314,12 +1320,30 @@ export interface Team {
     [k: string]: unknown;
   } | null;
   /**
-   * Areas of legal expertise with proficiency percentage bars matching the Conbix experience layout
+   * Select the Practice Areas this team member advises on. Rendered as clickable links to each Practice Area page.
    */
-  practiceAreas?:
+  practiceAreas?: (number | PracticeArea)[] | null;
+  /**
+   * Professional accreditations and memberships (e.g., Resolution Accredited Specialist, Law Society Children Law).
+   */
+  accreditations?:
     | {
-        label: string;
-        percentage: number;
+        title: string;
+        issuingBody?: string | null;
+        year?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Industry awards and recognitions (e.g., Resolution Practitioner of the Year 2026).
+   */
+  awards?:
+    | {
+        title: string;
+        organization?: string | null;
+        year?: string | null;
+        description?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -2681,6 +2705,7 @@ export interface PracticeAreasSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
+  parent?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -2848,11 +2873,23 @@ export interface TeamSelect<T extends boolean = true> {
   avatar?: T;
   user?: T;
   background?: T;
-  practiceAreas?:
+  practiceAreas?: T;
+  accreditations?:
     | T
     | {
-        label?: T;
-        percentage?: T;
+        title?: T;
+        issuingBody?: T;
+        year?: T;
+        url?: T;
+        id?: T;
+      };
+  awards?:
+    | T
+    | {
+        title?: T;
+        organization?: T;
+        year?: T;
+        description?: T;
         id?: T;
       };
   contact?:
@@ -3375,6 +3412,21 @@ export interface Footer {
       }[]
     | null;
   /**
+   * Configure the Solicitors Regulation Authority (SRA) clickable digital badge iframe displayed in the footer.
+   */
+  sraBadge?: {
+    enabled?: boolean | null;
+    title?: string | null;
+    /**
+     * Official Yoshki / SRA clickable digital badge iframe source URL (SRA No. 627764).
+     */
+    iframeSrc?: string | null;
+  };
+  /**
+   * Mandatory company registration, registered office, SRA regulatory number, and VAT notice displayed in the footer.
+   */
+  regulatoryNotice?: string | null;
+  /**
    * Background image for the Subscribe banner above footer
    */
   subscribeBgMedia?: (number | null) | Media;
@@ -3662,6 +3714,14 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  sraBadge?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        iframeSrc?: T;
+      };
+  regulatoryNotice?: T;
   subscribeBgMedia?: T;
   updatedAt?: T;
   createdAt?: T;
