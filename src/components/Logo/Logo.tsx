@@ -24,8 +24,8 @@ export const Logo: React.FC<Props> = (props) => {
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px]', className)}
-        src="/logo.svg"
+        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] object-contain', className)}
+        src="/logo.png"
       />
     )
   }
@@ -40,8 +40,8 @@ export const Logo: React.FC<Props> = (props) => {
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px]', className)}
-        src="/logo-dark.svg"
+        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] object-contain', className)}
+        src="/logo-dark.png"
       />
     )
   }
@@ -56,8 +56,8 @@ export const Logo: React.FC<Props> = (props) => {
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] dark:hidden block logo-light', className)}
-        src="/logo.svg"
+        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] object-contain dark:hidden block logo-light', className)}
+        src="/logo.png"
       />
       <img
         alt="A L Law Logo"
@@ -66,12 +66,11 @@ export const Logo: React.FC<Props> = (props) => {
         loading={loading}
         fetchPriority={priority}
         decoding="async"
-        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] dark:block hidden logo-dark', className)}
-        src="/logo-dark.svg"
+        className={clsx('h-[34px] sm:h-[38px] w-auto max-w-[193px] object-contain dark:block hidden logo-dark', className)}
+        src="/logo-dark.png"
       />
     </>
   )
 }
 
 export default Logo
-

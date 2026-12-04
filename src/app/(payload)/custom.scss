@@ -1,0 +1,26 @@
+/* Payload Admin theme-aware logo visibility (Tailwind is not loaded in the admin shell) */
+.logo-light,
+.logo-dark {
+  height: 32px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+html[data-theme='dark'] .logo-light {
+  display: none !important;
+}
+
+html[data-theme='dark'] .logo-dark {
+  display: block !important;
+}
+
+html[data-theme='light'] .logo-dark,
+html:not([data-theme='dark']) .logo-dark {
+  display: none !important;
+}
+
+html[data-theme='light'] .logo-light,
+html:not([data-theme='dark']) .logo-light {
+  display: block !important;
+}
