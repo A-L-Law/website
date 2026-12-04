@@ -188,16 +188,18 @@ export async function Footer() {
                     {sraBadgeTitle}
                   </span>
                 )}
-                <div className="bg-white rounded-md p-1.5 shadow-sm border border-brand-slate/20 overflow-hidden w-[220px] h-[126px]">
-                  <iframe
-                    src={sraBadgeIframeSrc}
-                    title="Solicitors Regulation Authority Digital Badge"
-                    loading="lazy"
-                    frameBorder="0"
-                    scrolling="no"
-                    allowTransparency
-                    className="w-full h-full border-0"
-                  />
+                <div className="w-[275px] max-w-full">
+                  <div className="relative pb-[59.1%] h-auto overflow-hidden">
+                    <iframe
+                      src={sraBadgeIframeSrc}
+                      title="Solicitors Regulation Authority Digital Badge"
+                      loading="lazy"
+                      frameBorder="0"
+                      scrolling="no"
+                      allowTransparency
+                      className="border-0 m-0 p-0 bg-transparent top-0 left-0 w-full h-full absolute"
+                    />
+                  </div>
                 </div>
               </div>
             )}
