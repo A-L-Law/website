@@ -398,10 +398,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
 
   const bannerMedia = (pageBanners?.team?.media || pageBanners?.defaultBanner?.media) as Media
 
-  const fb = member.socialLinks.facebook || 'https://www.facebook.com'
-  const tw = member.socialLinks.x || 'https://twitter.com'
-  const li = member.socialLinks.linkedin || 'https://www.linkedin.com'
-  const ig = member.socialLinks.instagram
+  const fb = member.socialLinks.facebook?.trim() || ''
+  const tw = member.socialLinks.x?.trim() || ''
+  const li = member.socialLinks.linkedin?.trim() || ''
+  const ig = member.socialLinks.instagram?.trim() || ''
+  const hasSocials = Boolean(fb || tw || li || ig)
 
   return (
     <article className="team-detail font-body">
@@ -434,58 +435,60 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
               <div className="team__single-left">
                 <div className="team__single-left-thumb">
                   <img src={member.imageUrl} alt={member.name} />
-                  <div className="team__single-left-thumb-social">
-                    <ul>
-                      {fb && (
-                        <li>
-                          <a
-                            href={fb}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Facebook"
-                          >
-                            <i className="fab fa-facebook-f"></i>
-                          </a>
-                        </li>
-                      )}
-                      {tw && (
-                        <li>
-                          <a
-                            href={tw}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="X / Twitter"
-                          >
-                            <i className="fa-brands fa-x-twitter"></i>
-                          </a>
-                        </li>
-                      )}
-                      {li && (
-                        <li>
-                          <a
-                            href={li}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="LinkedIn"
-                          >
-                            <i className="fab fa-linkedin-in"></i>
-                          </a>
-                        </li>
-                      )}
-                      {ig && (
-                        <li>
-                          <a
-                            href={ig}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Instagram"
-                          >
-                            <i className="fab fa-instagram"></i>
-                          </a>
-                        </li>
-                      )}
-                    </ul>
-                  </div>
+                  {hasSocials && (
+                    <div className="team__single-left-thumb-social">
+                      <ul>
+                        {fb && (
+                          <li>
+                            <a
+                              href={fb}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Facebook"
+                            >
+                              <i className="fab fa-facebook-f"></i>
+                            </a>
+                          </li>
+                        )}
+                        {tw && (
+                          <li>
+                            <a
+                              href={tw}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="X / Twitter"
+                            >
+                              <i className="fa-brands fa-x-twitter"></i>
+                            </a>
+                          </li>
+                        )}
+                        {li && (
+                          <li>
+                            <a
+                              href={li}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="LinkedIn"
+                            >
+                              <i className="fab fa-linkedin-in"></i>
+                            </a>
+                          </li>
+                        )}
+                        {ig && (
+                          <li>
+                            <a
+                              href={ig}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label="Instagram"
+                            >
+                              <i className="fab fa-instagram"></i>
+                            </a>
+                          </li>
+                        )}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <div className="team__single-left-info">
@@ -575,7 +578,7 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                         <Link
                           key={pa.slug}
                           href={`/practice-areas/${pa.slug}`}
-                          className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-background hover:border-brand-crimson transition-colors"
+                          className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal hover:border-brand-crimson transition-colors"
                         >
                           <span className="font-heading font-semibold text-sm text-brand-charcoal dark:text-brand-white group-hover:text-brand-crimson transition-colors">
                             {pa.title}
@@ -594,11 +597,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                 {member.accreditations && member.accreditations.length > 0 && (
                   <div className="team__single-right-experience mb-10">
                     <h3>Accreditations</h3>
-                    <ul className="space-y-3 mt-4">
+                    <div className="space-y-3 mt-4">
                       {member.accreditations.map((acc, idx) => (
-                        <li
+                        <div
                           key={idx}
-                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal"
                         >
                           <i
                             className="fal fa-badge-check text-brand-crimson text-lg mt-0.5 shrink-0"
@@ -625,9 +628,9 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                               </p>
                             )}
                           </div>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
 
@@ -635,11 +638,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                 {member.awards && member.awards.length > 0 && (
                   <div className="team__single-right-experience mb-10">
                     <h3>Awards</h3>
-                    <ul className="space-y-3 mt-4">
+                    <div className="space-y-3 mt-4">
                       {member.awards.map((award, idx) => (
-                        <li
+                        <div
                           key={idx}
-                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                          className="flex items-start gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal"
                         >
                           <i
                             className="fal fa-trophy text-brand-crimson text-lg mt-0.5 shrink-0"
@@ -660,9 +663,9 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                               </p>
                             )}
                           </div>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
 
@@ -670,11 +673,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                 {relatedCases.length > 0 && (
                   <div className="team__single-right-experience mb-10">
                     <h3>Notable Cases</h3>
-                    <ul className="space-y-3 mt-4">
+                    <div className="space-y-3 mt-4">
                       {relatedCases.map((c) => (
-                        <li
+                        <div
                           key={c.id}
-                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal"
                         >
                           <Link
                             href={`/cases/${c.slug}`}
@@ -687,9 +690,9 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                               {c.excerpt}
                             </p>
                           )}
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
 
@@ -697,11 +700,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                 {authoredPosts.length > 0 && (
                   <div className="team__single-right-experience mb-10">
                     <h3>Authored Guides &amp; News</h3>
-                    <ul className="space-y-3 mt-4">
+                    <div className="space-y-3 mt-4">
                       {authoredPosts.map((p) => (
-                        <li
+                        <div
                           key={p.id}
-                          className="flex items-center justify-between gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                          className="flex items-center justify-between gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal"
                         >
                           <Link
                             href={`/${p.postType === 'news' ? 'news' : 'guides'}/${p.slug}`}
@@ -712,9 +715,9 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                           <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-crimson shrink-0">
                             {p.postType === 'news' ? 'News' : 'Guide'}
                           </span>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
 
@@ -722,11 +725,11 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                 {memberReviews.length > 0 && (
                   <div className="team__single-right-experience mb-10">
                     <h3>Client Reviews</h3>
-                    <ul className="space-y-3 mt-4">
+                    <div className="space-y-3 mt-4">
                       {memberReviews.map((rev) => (
-                        <li
+                        <div
                           key={rev.id}
-                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-brand-charcoal"
                         >
                           <div className="flex items-center justify-between gap-2 mb-2">
                             <span className="font-heading font-semibold text-sm text-brand-charcoal dark:text-brand-white">
@@ -739,9 +742,9 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                           <p className="text-sm text-brand-slate dark:text-gray-300 m-0 leading-relaxed italic">
                             &ldquo;{rev.reviewText}&rdquo;
                           </p>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
 
