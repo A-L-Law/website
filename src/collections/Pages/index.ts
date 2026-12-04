@@ -157,6 +157,17 @@ export const Pages: CollectionConfig<'pages'> = {
         description: 'Enable subscribe__area newsletter banner above footer on this page',
       },
     },
+    {
+      name: 'entities',
+      type: 'relationship',
+      relationTo: 'entities',
+      hasMany: true,
+      label: 'Schema.org Entities',
+      admin: {
+        position: 'sidebar',
+        description: 'Tag Schema.org entities mentioned on this page for connected @graph SEO.',
+      },
+    },
     richResultsField('pages'),
     slugField(),
   ],

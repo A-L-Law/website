@@ -244,6 +244,17 @@ export const PracticeAreas: CollectionConfig<'practice-areas'> = {
           'Leave empty for a Main Category (e.g., Corporate and Commercial). Select a Main Category for a Sub-Category.',
       },
     },
+    {
+      name: 'entities',
+      type: 'relationship',
+      relationTo: 'entities',
+      hasMany: true,
+      label: 'Schema.org Entities',
+      admin: {
+        position: 'sidebar',
+        description: 'Tag Schema.org entities associated with this practice area for connected @graph SEO.',
+      },
+    },
     richResultsField('practice-areas'),
     slugField(),
   ],

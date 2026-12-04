@@ -240,6 +240,15 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
   ])
 
   let member: TeamMemberDetail | null = null
+  let relatedCases: Array<{ id: string; title: string; slug: string; excerpt?: string | null }> = []
+  let authoredPosts: Array<{ id: string; title: string; slug: string; postType: string }> = []
+  let memberReviews: Array<{
+    id: string
+    reviewerName: string
+    source: string
+    rating: number
+    reviewText: string
+  }> = []
 
   try {
     const { docs } = await payload.find({
@@ -255,6 +264,65 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
 
     if (docs && docs.length > 0) {
       const doc: any = docs[0]
+      const linkedUserId =
+        doc.user && typeof doc.user === 'object' ? doc.user.id : doc.user || null
+
+      const [casesRes, reviewsRes, postsRes] = await Promise.all([
+        payload
+          .find({
+            collection: 'cases',
+            where: { teamMember: { equals: doc.id } },
+            limit: 6,
+            depth: 0,
+          })
+          .catch(() => ({ docs: [] })),
+        payload
+          .find({
+            collection: 'testimonials',
+            where: { teamMember: { equals: doc.id } },
+            limit: 6,
+            depth: 0,
+          })
+          .catch(() => ({ docs: [] })),
+        linkedUserId
+          ? payload
+              .find({
+                collection: 'posts',
+                where: { authors: { contains: linkedUserId } },
+                limit: 6,
+                depth: 0,
+              })
+              .catch(() => ({ docs: [] }))
+          : Promise.resolve({ docs: [] }),
+      ])
+
+      relatedCases = (casesRes.docs || [])
+        .filter((c: any) => c && c.slug && c.title)
+        .map((c: any) => ({
+          id: String(c.id),
+          title: String(c.title),
+          slug: String(c.slug),
+          excerpt: c.excerpt || null,
+        }))
+
+      memberReviews = (reviewsRes.docs || [])
+        .filter((r: any) => r && r.reviewText)
+        .map((r: any) => ({
+          id: String(r.id),
+          reviewerName: String(r.reviewerName || 'Verified Client'),
+          source: String(r.source || 'ReviewSolicitors'),
+          rating: Number(r.rating) || 5,
+          reviewText: String(r.reviewText),
+        }))
+
+      authoredPosts = (postsRes.docs || [])
+        .filter((p: any) => p && p.slug && p.title)
+        .map((p: any) => ({
+          id: String(p.id),
+          title: String(p.title),
+          slug: String(p.slug),
+          postType: p.postType === 'news' ? 'news' : 'guide',
+        }))
       let avatarUrl = '/assets/img/team/team-1.jpg'
       if (doc.avatar && typeof doc.avatar === 'object' && doc.avatar.url) {
         avatarUrl = doc.avatar.url
@@ -592,6 +660,85 @@ export default async function TeamMemberProfilePage({ params: paramsPromise }: A
                               </p>
                             )}
                           </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Notable Cases Section (TEAM-02) */}
+                {relatedCases.length > 0 && (
+                  <div className="team__single-right-experience mb-10">
+                    <h3>Notable Cases</h3>
+                    <ul className="space-y-3 mt-4">
+                      {relatedCases.map((c) => (
+                        <li
+                          key={c.id}
+                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                        >
+                          <Link
+                            href={`/cases/${c.slug}`}
+                            className="font-heading font-semibold text-brand-charcoal dark:text-brand-white hover:text-brand-crimson transition-colors"
+                          >
+                            {c.title}
+                          </Link>
+                          {c.excerpt && (
+                            <p className="text-sm text-brand-slate dark:text-gray-400 mt-1.5 m-0">
+                              {c.excerpt}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Authored Guides & News Section (TEAM-02) */}
+                {authoredPosts.length > 0 && (
+                  <div className="team__single-right-experience mb-10">
+                    <h3>Authored Guides &amp; News</h3>
+                    <ul className="space-y-3 mt-4">
+                      {authoredPosts.map((p) => (
+                        <li
+                          key={p.id}
+                          className="flex items-center justify-between gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                        >
+                          <Link
+                            href={`/${p.postType === 'news' ? 'news' : 'guides'}/${p.slug}`}
+                            className="font-heading font-semibold text-sm text-brand-charcoal dark:text-brand-white hover:text-brand-crimson transition-colors"
+                          >
+                            {p.title}
+                          </Link>
+                          <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-crimson shrink-0">
+                            {p.postType === 'news' ? 'News' : 'Guide'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Client Reviews Section (TEAM-02) */}
+                {memberReviews.length > 0 && (
+                  <div className="team__single-right-experience mb-10">
+                    <h3>Client Reviews</h3>
+                    <ul className="space-y-3 mt-4">
+                      {memberReviews.map((rev) => (
+                        <li
+                          key={rev.id}
+                          className="p-4 rounded-lg border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-background"
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-heading font-semibold text-sm text-brand-charcoal dark:text-brand-white">
+                              {rev.reviewerName}
+                            </span>
+                            <span className="text-xs text-brand-crimson font-semibold">
+                              {'★'.repeat(Math.min(5, Math.max(1, Math.round(rev.rating))))} · {rev.source}
+                            </span>
+                          </div>
+                          <p className="text-sm text-brand-slate dark:text-gray-300 m-0 leading-relaxed italic">
+                            &ldquo;{rev.reviewText}&rdquo;
+                          </p>
                         </li>
                       ))}
                     </ul>

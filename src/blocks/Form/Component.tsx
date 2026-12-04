@@ -19,6 +19,7 @@ export type FormBlockType = {
   content?: DefaultTypedEditorState | null | any
   form: FormType
   layout?: 'stacked' | 'grid-2col' | null
+  hiddenFields?: Record<string, string>
   location?: {
     type?: 'googleMaps' | 'onlineLink' | 'remote' | null
     mapEmbedUrl?: string | null
@@ -37,6 +38,7 @@ export const FormBlock: React.FC<
     content,
     location,
     layout: blockLayoutOverride,
+    hiddenFields,
     form: formFromProps,
     form: { id: formID, confirmationMessage, confirmationType, redirect, submitButtonLabel } = {},
   } = props
@@ -84,6 +86,15 @@ export const FormBlock: React.FC<
               field: name,
               value: val,
             })
+          }
+        }
+
+        if (hiddenFields) {
+          for (const [hiddenKey, hiddenVal] of Object.entries(hiddenFields)) {
+            const exists = nonFileEntries.some((entry) => entry.field === hiddenKey)
+            if (!exists) {
+              nonFileEntries.push({ field: hiddenKey, value: hiddenVal })
+            }
           }
         }
 
@@ -158,7 +169,7 @@ export const FormBlock: React.FC<
 
       void submitForm()
     },
-    [router, formID, redirect, confirmationType],
+    [router, formID, redirect, confirmationType, hiddenFields],
   )
 
   return (
@@ -183,6 +194,10 @@ export const FormBlock: React.FC<
                   
                   {!hasSubmitted && (
                     <form id={formID} onSubmit={handleSubmit(onSubmit)}>
+                      {hiddenFields &&
+                        Object.entries(hiddenFields).map(([hiddenKey, hiddenVal]) => (
+                          <input key={hiddenKey} type="hidden" name={hiddenKey} value={hiddenVal} />
+                        ))}
                       <div className="row flex flex-wrap -mx-2">
                         {formFromProps && formFromProps.fields && formFromProps.fields.map((field, index) => {
                           const Field: React.FC<any> = fields?.[field.blockType as keyof typeof fields]

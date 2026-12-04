@@ -127,6 +127,9 @@ export default async function NewsDetailPage({ params: paramsPromise }: Args) {
           pageUrl: `${getServerSideURL()}/news/${slug}`,
           pageTitle: `${item.title} | A L Law`,
           primaryNode: getArticleSchema(item, getServerSideURL(), `${getServerSideURL()}/news/${slug}`),
+          taggedEntities: Array.isArray((item as any).entities)
+            ? (item as any).entities.filter((e: any) => e && typeof e === 'object' && e.slug)
+            : [],
         })}
       />
       {draft && <LivePreviewListener />}

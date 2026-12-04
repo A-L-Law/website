@@ -82,7 +82,7 @@ export const Team: CollectionConfig<'team'> = {
     },
     {
       name: 'avatar',
-      type: 'relationship',
+      type: 'upload',
       relationTo: 'media',
       required: false,
       admin: {

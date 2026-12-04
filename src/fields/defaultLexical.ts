@@ -1,6 +1,8 @@
 import type { TextFieldSingleValidation } from 'payload'
 import {
+  BlockquoteFeature,
   BoldFeature,
+  HeadingFeature,
   ItalicFeature,
   LinkFeature,
   ParagraphFeature,
@@ -14,6 +16,8 @@ import {
 export const defaultLexical = lexicalEditor({
   features: [
     ParagraphFeature(),
+    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
+    BlockquoteFeature(),
     UnderlineFeature(),
     BoldFeature(),
     ItalicFeature(),

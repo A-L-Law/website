@@ -153,6 +153,9 @@ export default async function PracticeAreaDetailPage({ params: paramsPromise }: 
           pageUrl: `${getServerSideURL()}/practice-areas/${slug}`,
           pageTitle: `${area.title} | A L Law`,
           primaryNode: getServiceSchema(area, getServerSideURL(), `${getServerSideURL()}/practice-areas/${slug}`),
+          taggedEntities: Array.isArray((area as any).entities)
+            ? (area as any).entities.filter((e: any) => e && typeof e === 'object' && e.slug)
+            : [],
         })}
       />
       {/* 1. Medium Impact Hero Banner matching Conbix template */}

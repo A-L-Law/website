@@ -231,6 +231,17 @@ export const Posts: CollectionConfig<'posts'> = {
         position: 'sidebar',
       },
     },
+    {
+      name: 'entities',
+      type: 'relationship',
+      relationTo: 'entities',
+      hasMany: true,
+      label: 'Schema.org Entities',
+      admin: {
+        position: 'sidebar',
+        description: 'Tag Schema.org entities mentioned in this article for connected @graph SEO.',
+      },
+    },
     richResultsField('posts'),
     slugField({
       useAsSlug: 'title',

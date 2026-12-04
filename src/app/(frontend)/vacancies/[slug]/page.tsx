@@ -155,7 +155,8 @@ export default async function VacancyDetailsPage({ params: paramsPromise }: { pa
           title={(contactSection as any).title}
           content={(contactSection as any).content}
           location={(contactSection as any).location}
-          form={(contactSection as any).form as any} 
+          form={(contactSection as any).form as any}
+          hiddenFields={{ jobRole: item.title }}
         />
       )}
       <Subscribe />

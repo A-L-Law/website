@@ -266,6 +266,10 @@ export interface Page {
    */
   enableSubscribeBanner?: boolean | null;
   /**
+   * Tag Schema.org entities mentioned on this page for connected @graph SEO.
+   */
+  entities?: (number | Entity)[] | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -656,6 +660,10 @@ export interface PracticeArea {
    */
   parent?: (number | null) | PracticeArea;
   /**
+   * Tag Schema.org entities associated with this practice area for connected @graph SEO.
+   */
+  entities?: (number | Entity)[] | null;
+  /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
@@ -663,6 +671,37 @@ export interface PracticeArea {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entities".
+ */
+export interface Entity {
+  id: number;
+  /**
+   * Name of the entity (e.g. A L Law, Commercial Law Practice, Jane Doe QC)
+   */
+  name: string;
+  slug: string;
+  /**
+   * Schema.org JSON-LD type definition
+   */
+  schemaType: 'LegalService' | 'Attorney' | 'Article' | 'JobPosting' | 'Event' | 'Thing';
+  /**
+   * External URI references for entity reconciliation (Wikidata, Wikipedia, Companies House)
+   */
+  sameAs?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Brief description of the entity for SEO structured data
+   */
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -708,6 +747,10 @@ export interface Post {
   };
   authors?: (number | User)[] | null;
   publishedAt?: string | null;
+  /**
+   * Tag Schema.org entities mentioned in this article for connected @graph SEO.
+   */
+  entities?: (number | Entity)[] | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1533,37 +1576,6 @@ export interface SolutionsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "entities".
- */
-export interface Entity {
-  id: number;
-  /**
-   * Name of the entity (e.g. A L Law, Commercial Law Practice, Jane Doe QC)
-   */
-  name: string;
-  slug: string;
-  /**
-   * Schema.org JSON-LD type definition
-   */
-  schemaType: 'LegalService' | 'Attorney' | 'Article' | 'JobPosting' | 'Event' | 'Thing';
-  /**
-   * External URI references for entity reconciliation (Wikidata, Wikipedia, Companies House)
-   */
-  sameAs?:
-    | {
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Brief description of the entity for SEO structured data
-   */
-  description?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
 export interface Event {
@@ -2132,6 +2144,7 @@ export interface PagesSelect<T extends boolean = true> {
       };
   publishedAt?: T;
   enableSubscribeBanner?: T;
+  entities?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -2706,6 +2719,7 @@ export interface PracticeAreasSelect<T extends boolean = true> {
       };
   publishedAt?: T;
   parent?: T;
+  entities?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
@@ -2772,6 +2786,7 @@ export interface PostsSelect<T extends boolean = true> {
       };
   authors?: T;
   publishedAt?: T;
+  entities?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;

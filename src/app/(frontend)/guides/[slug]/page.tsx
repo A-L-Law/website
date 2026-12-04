@@ -126,6 +126,9 @@ export default async function GuideDetailPage({ params: paramsPromise }: Args) {
           pageUrl: `${getServerSideURL()}/guides/${slug}`,
           pageTitle: `${guide.title} | A L Law`,
           primaryNode: getArticleSchema(guide, getServerSideURL(), `${getServerSideURL()}/guides/${slug}`),
+          taggedEntities: Array.isArray((guide as any).entities)
+            ? (guide as any).entities.filter((e: any) => e && typeof e === 'object' && e.slug)
+            : [],
         })}
       />
       {draft && <LivePreviewListener />}
